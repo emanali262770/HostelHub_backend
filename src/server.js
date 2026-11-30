@@ -17,7 +17,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
-// Health Check route
+// Root & Health Check routes
+app.get('/', (req, res) => {
+  res.json({ message: 'Server is running successfully' });
+});
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok', message: 'HostelHub API is running smoothly' });
 });
@@ -41,10 +45,6 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-
-app.get("/",async(req,res)=>{
-  res.json({message: "Server is running successfully "})
-})
 
 if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => {
