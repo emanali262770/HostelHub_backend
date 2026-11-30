@@ -15,7 +15,9 @@ const app = express();
 // Body parser & CORS
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cors());
+app.use(cors({
+  origin: ["https://hostel-hub-frontend-silk.vercel.app", "http://localhost:5173"]
+}));
 
 // Root & Health Check routes
 app.get('/', (req, res) => {
